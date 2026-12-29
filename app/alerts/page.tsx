@@ -1,0 +1,6 @@
+
+import {Shell,KpiCard,Section} from '@/components/ui'; import {kpis,alerts,expenses,tenants,prs} from '@/lib/demo'; import {LatencyChart,CostChart,GrowthChart} from '@/components/charts'; import {ExpenseForm,AckButton} from '@/components/forms';
+export default function Page(){return <Shell title="Alerts" sub="Dashboard alerts, history, acknowledgement, thresholds">
+<div className="space-y-4">{alerts.map(a=><div key={a.id} className="card flex flex-wrap gap-4 justify-between items-center border-l-4 !border-l-amber-500"><div><span className={a.severity==='critical'?'badge red':'badge amber'}>{a.severity}</span><h2 className="font-bold text-lg mt-2">{a.title}</h2><p className="muted">{a.detail} • {a.age} • {a.source}</p></div><AckButton id={a.id}/></div>)}</div>
+<Section title="Threshold rules" sub="Fingerprint dedupe + cooldown + acknowledge ≠ resolved"><table><thead><tr><th>Rule</th><th>Warning</th><th>Critical</th></tr></thead><tbody>{[['Allowance used','70% / 85%','95%'],['API p95','>750ms','>1500ms'],['5xx rate','>1%','>5%'],['DB exhaustion','<30 days','<7 days'],['Stale PR','3 days','7 days'],['Renewal','14 days','24 hours']].map(r=><tr key={r[0]}>{r.map(c=><td key={c}>{c}</td>)}</tr>)}</tbody></table></Section>
+</Shell>}
